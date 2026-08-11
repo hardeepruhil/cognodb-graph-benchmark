@@ -1,0 +1,25 @@
+services:
+  neo4j:
+    image: neo4j:5.22-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_server_memory_heap_initial__size: 192m
+      NEO4J_server_memory_heap_max__size: 192m
+      NEO4J_server_memory_pagecache_size: 64m
+    mem_limit: 320m
+
+  memgraph:
+    image: memgraph/memgraph:latest
+    ports:
+      - "7688:7687"
+    command: ["--memory-limit=256"]
+    mem_limit: 320m
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    ports:
+      - "6379:6379"
+    mem_limit: 320m

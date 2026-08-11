@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognodb-cloud-benchmark"
+version = "1.0.0"
+description = "Reproducible graph database benchmark harness for CognoDB Assignment 1"
+requires-python = ">=3.9"
+dependencies = [
+  "neo4j>=5.20,<6",
+  "python-dotenv>=1.0,<2",
+  "redis>=5.0,<6",
+  "kuzu>=0.8,<1",
+  "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+graphbench = "graphbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
