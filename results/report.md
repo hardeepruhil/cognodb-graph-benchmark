@@ -6,6 +6,27 @@ Generated from raw JSON benchmark runs.
 
 | Platform | Concurrency | Workload | p50 ms | p95 ms | Throughput ops/s | Errors |
 |---|---:|---|---:|---:|---:|---:|
+| CognoDB Cloud | 1 | point_lookup | 1499.034 | 1565.041 |  | 35 |
+| CognoDB Cloud | 1 | indexed_lookup | 1506.804 | 1618.134 |  | 35 |
+| CognoDB Cloud | 1 | traverse_1hop | 1507.817 | 1614.105 |  | 35 |
+| CognoDB Cloud | 1 | traverse_2hop | 1571.122 | 2137.964 |  | 35 |
+| CognoDB Cloud | 1 | traverse_3hop |  |  |  | 35 |
+| CognoDB Cloud | 1 | aggregation | 1623.185 | 1683.169 |  | 35 |
+| CognoDB Cloud | 1 | mixed_read_write | 1500.747 | 1648.300 | 0.655 | 35 |
+| CognoDB Cloud | 10 | point_lookup | 1509.760 | 2533.702 |  | 180 |
+| CognoDB Cloud | 10 | indexed_lookup | 1516.821 | 2533.018 |  | 180 |
+| CognoDB Cloud | 10 | traverse_1hop | 1505.855 | 2504.697 |  | 180 |
+| CognoDB Cloud | 10 | traverse_2hop | 1592.935 | 2440.993 |  | 180 |
+| CognoDB Cloud | 10 | traverse_3hop |  |  |  | 180 |
+| CognoDB Cloud | 10 | aggregation |  |  |  | 180 |
+| CognoDB Cloud | 10 | mixed_read_write | 1505.134 | 1582.521 | 0.839 | 180 |
+| CognoDB Cloud | 40 | point_lookup | 1512.721 | 1824.182 |  | 212 |
+| CognoDB Cloud | 40 | indexed_lookup | 1519.612 | 2296.909 |  | 212 |
+| CognoDB Cloud | 40 | traverse_1hop | 1572.744 | 1814.412 |  | 212 |
+| CognoDB Cloud | 40 | traverse_2hop | 1639.351 | 1783.074 |  | 212 |
+| CognoDB Cloud | 40 | traverse_3hop |  |  |  | 212 |
+| CognoDB Cloud | 40 | aggregation |  |  |  | 212 |
+| CognoDB Cloud | 40 | mixed_read_write |  |  | 0.000 | 212 |
 | FalkorDB | 1 | point_lookup | 0.877 | 1.288 |  | 0 |
 | FalkorDB | 1 | indexed_lookup | 0.907 | 0.988 |  | 0 |
 | FalkorDB | 1 | traverse_1hop | 0.942 | 1.363 |  | 0 |
@@ -93,9 +114,7 @@ Generated from raw JSON benchmark runs.
 
 ## Analysis Notes
 
-CognoDB Cloud was not benchmarked because an instance could not be provisioned during the run. The CognoDB console returned: "region us-east4 is at capacity; try again later or choose another region." The console did not provide an available way to change the region, so the repository includes the CognoDB-compatible harness but no fabricated CognoDB measurements.
-
-The available benchmark results cover Neo4j, Memgraph, FalkorDB, and Kuzu on the same prepared dataset and workload definitions. FalkorDB at concurrency 40 reported "Max pending queries exceeded" errors, which are preserved in the raw result files and shown in the results matrix.
+Add interpretation here after reviewing the generated numbers: fastest reads, ingest tradeoffs, concurrency behavior, memory/storage caveats, and any failed queries.
 
 ## Environment
 

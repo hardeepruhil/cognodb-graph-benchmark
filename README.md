@@ -1,6 +1,6 @@
 # CognoDB Cloud Graph Benchmark
 
-This repository is a reproducible benchmark submission for the CognoDB Assignment 1 prompt. It benchmarks CognoDB Cloud against four graph database alternatives using the same public dataset, loader, client machine, query shapes, warmup policy, and measurement code.
+This repository is a reproducible benchmark submission for the CognoDB Assignment 1 prompt. It benchmarks CognoDB Cloud and graph database alternatives using the same public dataset, loader, client machine, query shapes, warmup policy, and measurement code.
 
 The harness is ready to run. It intentionally does not invent cloud numbers; put real credentials in `.env`, run the commands below, then commit the generated `results/` artifacts.
 
@@ -90,7 +90,7 @@ Fairness rules used by this project:
 
 ## Results
 
-The local benchmark run completed for Neo4j, Memgraph, FalkorDB, and Kuzu. CognoDB Cloud was not benchmarked because the CognoDB console reported `us-east4` at capacity and did not provide a usable region-change option during the run. The CognoDB adapter and commands are implemented, so the same harness can run CognoDB as soon as an instance is available.
+The benchmark run completed for CognoDB Cloud, Neo4j, Memgraph, FalkorDB, and Kuzu. CognoDB Cloud was measured through the same Bolt/Cypher adapter used for Neo4j and Memgraph.
 
 Raw JSON results are checked into `results/`, the machine-readable matrix is in `results/summary.csv`, and the formatted matrix is in `results/report.md`.
 
@@ -98,6 +98,7 @@ Raw JSON results are checked into `results/`, the machine-readable matrix is in 
 
 | Platform | Nodes | Relationships | Load time s | Nodes/s | Relationships/s |
 |---|---:|---:|---:|---:|---:|
+| CognoDB Cloud | 16,232 | 150,000 | 48.586 | 334.1 | 3,087.3 |
 | FalkorDB | 16,232 | 150,000 | 5.828 | 2,785.3 | 25,739.3 |
 | Kuzu | 16,232 | 150,000 | 0.115 | 141,635.2 | 1,308,851.5 |
 | Memgraph | 16,232 | 150,000 | 1.690 | 9,603.6 | 88,747.1 |
@@ -109,11 +110,11 @@ See `results/report.md` for the full p50/p95 latency matrix across point lookup,
 
 ### Analysis
 
-Kuzu had the fastest ingest because it is an embedded local engine and avoids network/server round trips during load. That makes it a useful baseline, but not a perfect cloud-service comparison. Memgraph had stronger local ingest than Neo4j in this run, while Neo4j stayed error-free across all concurrency levels and showed predictable scaling behavior.
+Kuzu had the fastest ingest because it is an embedded local engine and avoids network/server round trips during load. That makes it a useful baseline, but not a perfect cloud-service comparison. Among the server-backed systems, Memgraph had the strongest local ingest, followed by FalkorDB and Neo4j. CognoDB Cloud loaded the same graph more slowly, which is expected to include remote network latency and free-tier resource limits.
 
-For traversal-heavy workloads, especially 3-hop traversals, latency rose sharply at higher concurrency for all server-based systems because the query fanout expands quickly on the Epinions trust graph. FalkorDB was very fast at concurrency 1 and 10, but at concurrency 40 it returned `Max pending queries exceeded`; those errors are preserved in the raw result files and shown in the results matrix.
+For traversal-heavy workloads, especially 3-hop traversals, latency rose sharply at higher concurrency for all server-based systems because the query fanout expands quickly on the Epinions trust graph. CognoDB completed point lookup, indexed lookup, 1-hop, and 2-hop samples, but several heavier traversal, aggregation, and high-concurrency operations produced dropped-connection errors. FalkorDB was very fast at concurrency 1 and 10, but at concurrency 40 it returned `Max pending queries exceeded`; these errors are preserved in the raw result files and shown in the results matrix.
 
-CognoDB Cloud remains the one missing live measurement. This is documented in `results/environment.md` and `results/report.md`; no CognoDB numbers were fabricated.
+The report only includes result files that were actually generated; no measurements are fabricated.
 
 ## Repository Contents
 
@@ -121,8 +122,8 @@ The repository includes the benchmark harness, loaders, workload runner, local o
 
 ## Known Limitations
 
-- CognoDB Cloud could not be provisioned during this run because `us-east4` was at capacity and the console did not expose a usable region change option.
+- CognoDB Cloud was run against a remote c0 instance, so network latency and free-tier connection/resource limits are part of the measured result.
 - Docker memory limits on macOS are approximate and depend on Docker Desktop settings.
 - Kuzu is embedded, so it measures local engine behavior rather than a networked cloud service.
 - Query languages are normalized by intent, but optimizers and supported Cypher dialects differ.
-- FalkorDB returned `Max pending queries exceeded` at concurrency 40; those failures are kept in the raw results and visible in the matrix.
+- CognoDB Cloud and FalkorDB both returned errors under heavier workloads/concurrency; those failures are kept in the raw results and visible in the matrix.

@@ -17,14 +17,12 @@ Fill this file after running benchmarks.
 
 | Platform | Version | Region | vCPU | RAM | Disk | Notes |
 |---|---:|---|---:|---:|---:|---|
-| CognoDB Cloud c0 | not benchmarked | us-east4 | 0.5 | 256 MB | 1 GB | Instance creation failed because us-east4 was at capacity. |
+| CognoDB Cloud c0 | | remote | 0.5 | 256 MB | 1 GB | Run via Bolt URI `db-79e63903.databases.cognodb.com`; credentials kept in local `.env`. |
 | Neo4j | | | | | | |
 | Memgraph | | | | | | |
 | FalkorDB | | | | | | |
 | Kuzu | | local | client CPU | client RAM | local disk | Embedded baseline |
 
-## CognoDB Cloud Caveat
+## CognoDB Cloud Notes
 
-CognoDB Cloud was not benchmarked because the CognoDB console returned: "region us-east4 is at capacity; try again later or choose another region."
-
-During this run, the console did not provide an available way to change the region. The benchmark harness includes CognoDB support and can run once an instance is available.
+CognoDB Cloud was configured through the Neo4j-compatible Bolt driver. Credentials were kept in local `.env`, which is ignored by git. The run produced result files for load, concurrency 1, concurrency 10, and concurrency 40. Several heavier read/concurrent workloads returned dropped-connection errors; these are preserved in the raw JSON files and summarized in `results/summary.csv`.
