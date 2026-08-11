@@ -115,18 +115,14 @@ For traversal-heavy workloads, especially 3-hop traversals, latency rose sharply
 
 CognoDB Cloud remains the one missing live measurement. This is documented in `results/environment.md` and `results/report.md`; no CognoDB numbers were fabricated.
 
-## Submission Checklist
+## Repository Contents
 
-1. Run CognoDB Cloud and at least four alternatives.
-2. Run concurrency sweeps at 1, 10, and 40 clients.
-3. Commit source code, loader, runner, README, generated summaries, and charts/reports.
-4. Confirm secrets are not tracked: `git status --ignored`.
-5. Publish to a public GitHub repository.
-6. Email the repo URL to `hr@wexa.ai` with subject `CognoDB Assignment 1 - <Your Name>`.
+The repository includes the benchmark harness, loaders, workload runner, local orchestration, raw result JSON files, a generated CSV summary, and a Markdown report. Secrets are intentionally excluded; `.env.example` documents the expected configuration keys, while `.env` is ignored locally.
 
-## Caveats To Report
+## Known Limitations
 
-- CognoDB, Aura, and cloud services may include network latency and provider throttling.
+- CognoDB Cloud could not be provisioned during this run because `us-east4` was at capacity and the console did not expose a usable region change option.
 - Docker memory limits on macOS are approximate and depend on Docker Desktop settings.
 - Kuzu is embedded, so it measures local engine behavior rather than a networked cloud service.
 - Query languages are normalized by intent, but optimizers and supported Cypher dialects differ.
+- FalkorDB returned `Max pending queries exceeded` at concurrency 40; those failures are kept in the raw results and visible in the matrix.
